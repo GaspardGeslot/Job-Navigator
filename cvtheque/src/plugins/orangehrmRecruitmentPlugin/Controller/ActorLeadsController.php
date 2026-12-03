@@ -62,6 +62,8 @@ class ActorLeadsController extends AbstractVueController
             ];
         }, is_array($koOptions) ? $koOptions : [])));
 
+        error_log('koOptions: ' . print_r($koOptions, true));
+
         $component->addProp(new Prop('scope-options', Prop::TYPE_ARRAY, $scopeOptions));
 
         $reportingColumns = $this->getReportingColumns($token);
@@ -117,7 +119,7 @@ class ActorLeadsController extends AbstractVueController
         $clientBaseUrl = getenv('HEDWIGE_URL');
 
         try {
-            $url = "{$clientBaseUrl}/client/ko-status";
+            $url = "{$clientBaseUrl}/actor/ko-status";
             $response = $client->request('GET', $url, [
                 'headers' => [
                     'Authorization' => $token,

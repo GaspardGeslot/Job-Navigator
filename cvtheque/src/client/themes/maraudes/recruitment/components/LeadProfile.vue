@@ -559,28 +559,6 @@
           </div>
         </oxd-form-row>
 
-        <oxd-form-row v-if="!isCreateMode && defaultColumns.ko">
-          <oxd-divider></oxd-divider>
-          <oxd-grid :cols="3" class="orangehrm-full-width-grid">
-            <oxd-grid-item>
-              <oxd-text class="orangehrm-input-title" tag="h6">
-                {{ $t('KO') }}
-              </oxd-text>
-              <oxd-switch-input v-model="profile.ko" :disabled="!editable" />
-            </oxd-grid-item>
-            <oxd-grid-item v-show="profile.ko === true">
-              <oxd-input-field
-                v-model="profile.koStatuses"
-                type="multiselect"
-                :label="$t('Motif du KO')"
-                :options="koStatusOptions"
-                :multiple="true"
-                :disabled="!editable"
-              />
-            </oxd-grid-item>
-          </oxd-grid>
-        </oxd-form-row>
-
         <oxd-form-row v-if="scopeOptions.length > 0">
           <oxd-divider></oxd-divider>
           <div class="orangehrm-telephone-contacts-header">
@@ -649,6 +627,24 @@
             <oxd-text class="orangehrm-sub-title" tag="h6">
               {{ $t('Informations additionnelles') }}
             </oxd-text>
+            <oxd-grid :cols="3" class="orangehrm-full-width-grid">
+              <oxd-grid-item style="margin-bottom: 0.5rem">
+                <oxd-text class="orangehrm-input-title" tag="h6">
+                  {{ $t('Profil KO ?') }}
+                </oxd-text>
+                <oxd-switch-input v-model="profile.ko" :disabled="!editable" />
+              </oxd-grid-item>
+              <oxd-grid-item v-show="profile.ko === true">
+                <oxd-input-field
+                  v-model="profile.koStatuses"
+                  type="multiselect"
+                  :label="$t('Motif du KO')"
+                  :options="koStatusOptions"
+                  :multiple="true"
+                  :disabled="!editable"
+                />
+              </oxd-grid-item>
+            </oxd-grid>
             <oxd-grid :cols="3" class="orangehrm-full-width-grid">
               <oxd-grid-item v-if="defaultColumns.complement">
                 <oxd-input-field
@@ -1081,13 +1077,17 @@ export default {
       return !this.isAddingScope && this.availableScopeOptions.length > 0;
     },
     koStatusOptions() {
-      return (this.koOptions || []).map((option) => ({
-        id: option?.id,
-        label:
-          typeof option?.label === 'string'
-            ? option.label
-            : option?.label?.title || option?.title || '',
-      }));
+      return (this.koOptions || [])
+        .map((option) => ({
+          id: option?.id,
+          label:
+            typeof option?.label === 'string'
+              ? option.label
+              : option?.label?.title || option?.title || '',
+        }))
+        .sort((a, b) =>
+          a.label.localeCompare(b.label, undefined, {sensitivity: 'base'}),
+        );
     },
   },
   watch: {

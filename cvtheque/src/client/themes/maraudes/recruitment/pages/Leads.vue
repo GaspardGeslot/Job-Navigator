@@ -772,13 +772,17 @@ export default {
     const contactStatusFilter = ref(null);
     const koStatusFilter = ref([]);
     const koStatusOptions = computed(() =>
-      (props.koOptions || []).map((option) => ({
-        id: option?.id,
-        label:
-          typeof option?.label === 'string'
-            ? option.label
-            : option?.label?.title || option?.title || '',
-      })),
+      (props.koOptions || [])
+        .map((option) => ({
+          id: option?.id,
+          label:
+            typeof option?.label === 'string'
+              ? option.label
+              : option?.label?.title || option?.title || '',
+        }))
+        .sort((a, b) =>
+          a.label.localeCompare(b.label, undefined, {sensitivity: 'base'}),
+        ),
     );
     const tableData = ref([]);
     const leads = ref([]);
@@ -1024,6 +1028,11 @@ export default {
         condition: (cols) => !!cols.callBackDate,
       },
       {
+        label: 'Motif du KO',
+        key: 'koStatuses',
+        condition: () => reportingDefaultColumns.value?.ko,
+      },
+      {
         label: 'Périmètre',
         key: 'otherActors',
         condition: () => props.otherMatchings === true,
@@ -1046,14 +1055,6 @@ export default {
           key: col.key,
         });
       }
-    }
-
-    // Colonne KO juste avant les colonnes personnalisées
-    if (reportingDefaultColumns.value?.ko) {
-      tableHeaders.push({
-        label: 'KO',
-        key: 'koStatuses',
-      });
     }
 
     // Ajouter les colonnes personnalisées à la fin
@@ -1111,7 +1112,7 @@ export default {
         if (labels.length > 0) {
           return labels.join(' - ');
         }
-        return 'Oui';
+        return null;
       }
       // Colonne standard
       return item[headerKey];
@@ -1150,7 +1151,6 @@ export default {
         timeSlot: asLabel(profile.timeSlot),
         complement: profile.complement,
         callBackDate: profile.callBackDate,
-        ko: profile.ko === true,
         koStatuses: profile.koStatuses,
       };
 

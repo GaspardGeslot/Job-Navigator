@@ -73,7 +73,9 @@
                     :disabled="isEditing"
                   />
                 </oxd-grid-item>
-                <oxd-grid-item v-if="!selectedTypeIsNumber">
+                <oxd-grid-item
+                  v-if="!selectedTypeIsNumber && !isKoStatusColumn"
+                >
                   <div class="orangehrm-switch-wrapper">
                     <oxd-text class="oxd-label">
                       {{ $t('Afficher dans les filtres ?') }}
@@ -84,7 +86,10 @@
                     />
                   </div>
                 </oxd-grid-item>
-                <oxd-grid-item style="margin-top: 1rem">
+                <oxd-grid-item
+                  v-if="!isKoStatusColumn"
+                  style="margin-top: 1rem"
+                >
                   <div class="orangehrm-switch-wrapper">
                     <div class="external-set-label-row">
                       <oxd-text class="oxd-label">
@@ -240,10 +245,16 @@ export default {
             const isKoStatusColumn = item.id == null;
             const koStatuses =
               isKoStatusColumn && Array.isArray(item.koStatuses)
-                ? item.koStatuses.map((status) => ({
-                    id: status.id,
-                    title: status.title || '',
-                  }))
+                ? item.koStatuses
+                    .map((status) => ({
+                      id: status.id,
+                      title: status.title || '',
+                    }))
+                    .sort((a, b) =>
+                      a.title.localeCompare(b.title, undefined, {
+                        sensitivity: 'base',
+                      }),
+                    )
                 : [];
 
             // Parser les options si elles existent
@@ -288,7 +299,7 @@ export default {
 
             return {
               id: item.id,
-              title: item.title,
+              title: isKoStatusColumn ? 'Motif du KO' : item.title,
               type: item.type,
               typeOrdinal: item.typeOrdinal,
               options: optionsDisplay,

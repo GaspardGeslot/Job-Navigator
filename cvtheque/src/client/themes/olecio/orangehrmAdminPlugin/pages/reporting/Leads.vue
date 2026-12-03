@@ -666,13 +666,17 @@ export default {
     const koStatusFilter = ref(loadedFilters.koStatusFilter || []);
     const actorsFilter = ref(loadedFilters.actorsFilter);
     const koStatusOptions = computed(() =>
-      (props.koOptions || []).map((option) => ({
-        id: option?.id,
-        label:
-          typeof option?.label === 'string'
-            ? option.label
-            : option?.label?.title || option?.title || '',
-      })),
+      (props.koOptions || [])
+        .map((option) => ({
+          id: option?.id,
+          label:
+            typeof option?.label === 'string'
+              ? option.label
+              : option?.label?.title || option?.title || '',
+        }))
+        .sort((a, b) =>
+          a.label.localeCompare(b.label, undefined, {sensitivity: 'base'}),
+        ),
     );
     const departmentCodesFilter = ref(loadedFilters.departmentCodesFilter);
     const jobsFilter = ref(loadedFilters.jobsFilter);

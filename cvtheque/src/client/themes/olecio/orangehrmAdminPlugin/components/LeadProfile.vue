@@ -1038,13 +1038,17 @@ export default {
       });
     },
     koStatusOptions() {
-      return (this.koOptions || []).map((option) => ({
-        id: option?.id,
-        label:
-          typeof option?.label === 'string'
-            ? option.label
-            : option?.label?.title || option?.title || '',
-      }));
+      return (this.koOptions || [])
+        .map((option) => ({
+          id: option?.id,
+          label:
+            typeof option?.label === 'string'
+              ? option.label
+              : option?.label?.title || option?.title || '',
+        }))
+        .sort((a, b) =>
+          a.label.localeCompare(b.label, undefined, {sensitivity: 'base'}),
+        );
     },
     formattedTelephoneContacts() {
       if (
