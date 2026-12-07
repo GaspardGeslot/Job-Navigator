@@ -122,6 +122,16 @@
             :rules="rules.contactName"
           />
         </oxd-grid-item>
+      </oxd-grid>
+      <oxd-grid :cols="3" class="orangehrm-full-width-grid">
+        <oxd-grid-item>
+          <oxd-input-field
+            v-model="matching.contact.templateId"
+            :label="$t('ID du template Brevo')"
+            :disabled="!editable"
+            :rules="rules.contactTemplateId"
+          />
+        </oxd-grid-item>
         <oxd-grid-item>
           <oxd-input-field
             v-model="matching.contact.sheetId"
@@ -697,6 +707,7 @@ const MatchingModel = {
     email: null,
     name: null,
     sheetId: null,
+    templateId: null,
   },
 };
 function defaultBreakTime() {
@@ -836,6 +847,7 @@ export default {
       maxAmountPerDay: [numericOnly],
       maxAmountPerWeek: [numericOnly],
       maxAmountPerMonth: [numericOnly],
+      contactTemplateId: [(value) => value == null || numericOnly(value)],
       postalCode: [numericOnly],
       contactEmail: [validEmailFormat],
       contactName: [shouldNotExceedCharLength(50)],
@@ -873,6 +885,7 @@ export default {
           email: null,
           name: null,
           sheetId: null,
+          templateId: null,
         },
       },
     };
@@ -1067,7 +1080,9 @@ export default {
         (!updatedMatching.contact.name ||
           updatedMatching.contact.name === '') &&
         (!updatedMatching.contact.sheetId ||
-          updatedMatching.contact.sheetId === '')
+          updatedMatching.contact.sheetId === '') &&
+        (!updatedMatching.contact.templateId ||
+          updatedMatching.contact.templateId === '')
       ) {
         updatedMatching.contact = null;
       }
@@ -1212,6 +1227,7 @@ export default {
               email: null,
               name: null,
               sheetId: null,
+              templateId: null,
             };
     },
     toggleAll(field) {

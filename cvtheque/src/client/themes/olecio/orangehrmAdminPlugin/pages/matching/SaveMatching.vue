@@ -167,6 +167,10 @@ export default {
           updatedMatching.contact.sheetId === ''
             ? null
             : updatedMatching.contact.sheetId;
+        matchingData.contact.templateId =
+          updatedMatching.contact.templateId === ''
+            ? null
+            : parseInt(updatedMatching.contact.templateId);
       }
       if (this.isDuplicating) {
         delete matchingData.id;

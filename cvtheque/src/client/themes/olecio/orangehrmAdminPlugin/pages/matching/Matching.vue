@@ -780,6 +780,10 @@ export default {
           updatedMatching.contact.sheetId === ''
             ? null
             : updatedMatching.contact.sheetId;
+        matchingData.contact.templateId =
+          updatedMatching.contact.templateId === ''
+            ? null
+            : parseInt(updatedMatching.contact.templateId);
       }
       this.http
         .update(id, {...matchingData})
